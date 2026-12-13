@@ -13,7 +13,7 @@ You can also write your own cheatsheets as JSON or make them in the built-in edi
 It includes:
 
 - **An overlay for any app**, built from the front app's menus using the Accessibility API.
-- **Live bindings for tmux, herdr, Vim and Ghostty**, compared against each program's defaults. A default you have removed or remapped is struck through. A default that still works alongside a key you added is greyed out.
+- **Live bindings for tmux, herdr, Vim, Ghostty and Rex**, compared against each program's defaults. A default you have removed or remapped is struck through. A default that still works alongside a key you added is greyed out.
 - **Built-in tmux, herdr and Vim sheets.** Your prefix key is substituted into the tmux and herdr sheets.
 - **Your own sheets.** Each one says where it appears: everywhere, in chosen apps, or inside a terminal when the window title matches a pattern.
 - **A sheet editor** that records keys as you press them and saves plain JSON.
@@ -24,7 +24,7 @@ It includes:
 
 Keyboard shortcuts are spread across app menus, terminal multiplexers, editors and dotfiles. Most cheatsheet tools show fixed lists that ignore your own configuration.
 
-Cheetsheet reads what is actually in effect on your machine. That means each app's menus, your running tmux server or `tmux.conf`, your herdr `config.toml`, your `vimrc`, and your Ghostty config. It shows those bindings next to the defaults, so a sheet never lists a key that no longer works for you.
+Cheetsheet reads what is actually in effect on your machine. That means each app's menus, your running tmux server or `tmux.conf`, your herdr `config.toml`, your `vimrc`, your Ghostty config, and the bindings you've added to Rex. It shows those bindings next to the defaults, so a sheet never lists a key that no longer works for you.
 
 Reading other apps' menus requires the Accessibility API, which rules out the App Sandbox. So Cheetsheet is distributed outside the Mac App Store.
 
@@ -34,7 +34,7 @@ Prerequisites:
 
 - macOS 26 or later
 - Xcode 26 or later (the app icon uses the Icon Composer format)
-- Optional: tmux, herdr (tested with 0.9.5), Vim and Ghostty, for live bindings
+- Optional: tmux, herdr (tested with 0.9.5), Vim, Ghostty and Rex (tested with 1.0.0), for live bindings
 
 There are no prebuilt downloads yet. Signed and notarized releases are planned (see the issues). Until then, build from source.
 
@@ -93,7 +93,7 @@ All settings are stored in `~/.config/cheetsheet/config.json`, which is created 
 Hold the trigger key (⌘ by default) on its own for the hold delay. The overlay shows one column of shortcuts per layer, in this order:
 
 1. Sheets for programs detected inside the terminal, innermost first (for example Vim, then tmux), with a breadcrumb such as `Ghostty › tmux › Vim`.
-2. The front app's menu shortcuts, plus any bindings from its config file that have no menu item (currently Ghostty).
+2. The front app's menu shortcuts, plus any bindings from its config file that have no menu item (currently Ghostty and Rex).
 3. Your sheets attached to the front app.
 4. Your sheets set to show everywhere.
 
@@ -131,7 +131,7 @@ set title
 vim.opt.title = true
 ```
 
-Detection works in Ghostty, Terminal, iTerm2, kitty, Alacritty and WezTerm, including over SSH. Live bindings always come from your Mac. On a remote machine, you see your Mac's tmux, herdr and Vim bindings, not the remote machine's.
+Detection works in Ghostty, Terminal, iTerm2, kitty, Alacritty, WezTerm and Rex, including over SSH. Live bindings always come from your Mac. On a remote machine, you see your Mac's tmux, herdr and Vim bindings, not the remote machine's.
 
 ### Live bindings
 
@@ -141,6 +141,7 @@ Detection works in Ghostty, Terminal, iTerm2, kitty, Alacritty and WezTerm, incl
 | herdr | Reads the `[keys]` table of `~/.config/herdr/config.toml`, including `[[keys.command]]` entries. Compares it with `herdr --default-config`. |
 | Vim | Runs `vim` once with your vimrc and once without it, and treats mappings that appear only with your vimrc as yours. |
 | Ghostty | Compares `ghostty +list-keybinds` with `ghostty +list-keybinds --default`. |
+| Rex | Asks Rex for its keymap (`rex api call client.keymap`), which lists the bindings from your `init.lua` and any you recorded in Rex. Rex's own shortcuts come from its menus. |
 
 Your extra bindings appear in a "Your bindings" section. Bindings are re-read when you open the overlay, at most once every five seconds.
 
@@ -212,7 +213,7 @@ Saving writes JSON to `~/.config/cheetsheet/sheets/`. Each sheet goes back to it
 
 ### Running the tests
 
-The tests use Swift Testing and cover the sheet format, the editor, key recording, the tmux, herdr, Vim and Ghostty comparisons, and file watching. Run them in Xcode with ⌘U, or:
+The tests use Swift Testing and cover the sheet format, the editor, key recording, the tmux, herdr, Vim, Ghostty and Rex bindings, and file watching. Run them in Xcode with ⌘U, or:
 
 ```bash
 xcodebuild test -project Cheetsheet.xcodeproj -scheme Cheetsheet -destination 'platform=macOS'

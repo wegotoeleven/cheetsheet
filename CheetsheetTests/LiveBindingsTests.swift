@@ -287,3 +287,19 @@ struct VimTests {
         #expect(VimBindings.describe("<Nop>") == "Does nothing")
     }
 }
+
+struct RexTests {
+    @Test func bindingsBecomeRows() {
+        let bindings = [
+            RexBindings.Binding(keys: ["alt+`"], action: "client.quick_terminal.toggle", mode: nil),
+            RexBindings.Binding(keys: ["cmd+[KeyK]", "h"], action: "client.pane.focus_left", mode: "resize"),
+            RexBindings.Binding(keys: nil, action: "client.tab.new", mode: nil),  // no keys, no row
+        ]
+        let config = RexBindings.resolve(bindings, titles: ["client.quick_terminal.toggle": "Toggle Quick Terminal"])
+        #expect(config.items.map(\.title) == ["Toggle Quick Terminal", "Pane focus left"])
+        #expect(config.items[0].keys == ["⌥`"])
+        #expect(config.items[1].keys == ["⌘k", "h"])
+        #expect(config.items[1].note == "In resize mode")
+        #expect(config.items.allSatisfy { $0.isCustom })
+    }
+}

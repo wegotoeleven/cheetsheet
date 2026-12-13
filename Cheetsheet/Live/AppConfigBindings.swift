@@ -3,7 +3,7 @@ import Foundation
 /// Key bindings an app keeps in its own config, beyond what its menus show.
 ///
 /// Every app's shortcuts come from its menus. For apps whose config Cheetsheet can read
-/// (so far Ghostty), these add the bindings that have no menu item, such as moving between
+/// (so far Ghostty and Rex), these add the bindings that have no menu item, such as moving between
 /// splits. Each app needs its own reader because each stores bindings differently, but they
 /// all produce this, and the overlay treats every app the same way.
 nonisolated struct ConfigBindings: Sendable {
@@ -46,5 +46,6 @@ nonisolated struct ConfigBindings: Sendable {
 nonisolated enum AppConfigSources {
     static let readers: [String: @Sendable () -> ConfigBindings?] = [
         "com.mitchellh.ghostty": GhosttyBindings.load,
+        RexBindings.bundleID: RexBindings.load,
     ]
 }
