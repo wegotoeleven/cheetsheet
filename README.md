@@ -33,12 +33,20 @@ Reading other apps' menus requires the Accessibility API, which rules out the Ap
 Prerequisites:
 
 - macOS 26 or later
-- Xcode 26 or later (the app icon uses the Icon Composer format)
 - Optional: tmux, herdr (tested with 0.9.5), Vim, Ghostty and Rex (tested with 1.0.0), for live bindings
 
-There are no prebuilt downloads yet. Signed and notarized releases are planned (see the issues). Until then, build from source.
+### Download a release
 
-Clone the repository and build the Release configuration:
+1. Download `Cheetsheet-<version>.zip` from the [latest release](https://github.com/wegotoeleven/cheetsheet/releases/latest).
+2. Unzip it and move `Cheetsheet.app` to `/Applications`.
+3. Open it. macOS blocks it the first time, because releases aren't signed with an Apple Developer ID yet.
+4. Open **System Settings → Privacy & Security**, scroll down to the message about Cheetsheet, and click **Open Anyway**.
+
+You only need to do this once per version. Signed and notarized releases are planned (see the issues).
+
+### Build from source
+
+Building needs Xcode 26 or later (the app icon uses the Icon Composer format). Clone the repository and build the Release configuration:
 
 ```bash
 git clone https://github.com/wegotoeleven/cheetsheet.git
