@@ -94,6 +94,7 @@ nonisolated extension Cheatsheet {
         "net.kovidgoyal.kitty",
         "org.alacritty",
         "com.github.wez.wezterm",
+        "com.superlogical.rex",
     ]
 
     /// True when this is a terminal sheet (tmux, vim) whose pattern matches the window title.
